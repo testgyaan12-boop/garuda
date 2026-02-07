@@ -5,7 +5,7 @@
 <title>For Aruna 💖</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <style>
-body{margin:0;font-family:'Segoe UI',sans-serif;background:linear-gradient(135deg,#ff5f8f,#ff9acb);color:white;min-height:100vh;text-align:center;overflow-x:hidden;padding:20px}
+body{margin:0;font-family:'Segoe UI',sans-serif;background:linear-gradient(135deg,#ff5f8f,#ff9acb);color:white;min-height:100vh;text-align:center;overflow-x:hidden;padding:20px;position:relative;}
 h1{font-size:2.6rem;margin-bottom:5px}
 .days{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px;max-width:950px;margin:auto}
 .day-card{background:rgba(255,255,255,.2);border-radius:20px;padding:20px 10px;cursor:pointer;backdrop-filter:blur(10px);box-shadow:0 12px 25px rgba(0,0,0,.25);transition:.3s}
@@ -15,6 +15,27 @@ h1{font-size:2.6rem;margin-bottom:5px}
 .popup-content{background:linear-gradient(135deg,#ff7aa8,#ffb3d1);padding:35px;border-radius:25px;max-width:420px;animation:pop .4s ease;box-shadow:0 20px 40px rgba(0,0,0,.4)}
 .close{margin-top:20px;background:white;border:none;padding:10px 22px;border-radius:20px;cursor:pointer;color:#ff4f7a;font-weight:bold}
 @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.heart {
+  position:fixed;
+  width:20px;
+  height:20px;
+  background:red;
+  transform:rotate(-45deg);
+}
+.heart::before, .heart::after {
+  content:'';
+  position:absolute;
+  width:20px;
+  height:20px;
+  background:red;
+  border-radius:50%;
+}
+.heart::before{top:-10px;left:0;}
+.heart::after{left:10px;top:0;}
+@keyframes floatUp {
+  0%{transform:translateY(0) rotate(-45deg);opacity:1;}
+  100%{transform:translateY(-800px) rotate(-45deg);opacity:0;}
+}
 </style>
 </head>
 <body>
@@ -41,14 +62,14 @@ h1{font-size:2.6rem;margin-bottom:5px}
 
 <script>
 const cards = {
- 1:{title:"Rose Day 🌹",text:"Happy Rose Day, friend! 🌹"},
- 2:{title:"Propose Day 💍",text:"Happy Propose Day, friend! 💍"},
- 3:{title:"Chocolate Day 🍫",text:"Happy Chocolate Day, friend! 🍫"},
- 4:{title:"Teddy Day 🧸",text:"Happy Teddy Day, friend! 🧸"},
- 5:{title:"Promise Day 🤝",text:"Happy Promise Day, friend! 🤝"},
- 6:{title:"Hug Day 🤗",text:"Happy Hug Day, friend! 🤗"},
- 7:{title:"Kiss Day 💋",text:"Happy Kiss Day, friend! 💋"},
- 8:{title:"Valentine’s Day ❤️",text:"Happy Valentine’s Day, friend! ❤️"}
+ 1:{title:"Rose Day 🌹",text:"Happy Rose Day, best friend! 🌹"},
+ 2:{title:"Propose Day 💍",text:"Happy Propose Day, best friend! 💍"},
+ 3:{title:"Chocolate Day 🍫",text:"Happy Chocolate Day, best friend! 🍫"},
+ 4:{title:"Teddy Day 🧸",text:"Happy Teddy Day, best friend! 🧸"},
+ 5:{title:"Promise Day 🤝",text:"Happy Promise Day, best friend! 🤝"},
+ 6:{title:"Hug Day 🤗",text:"Happy Hug Day, best friend! 🤗"},
+ 7:{title:"Kiss Day 💋",text:"Happy Kiss Day, best friend! 💋"},
+ 8:{title:"Valentine’s Day ❤️",text:"Happy Valentine’s Day, best friend! ❤️"}
 };
 
 const dayCards = document.querySelectorAll('.day-card');
@@ -59,6 +80,7 @@ function openCard(index){
  document.getElementById('title').innerText = cards[index+1].title;
  document.getElementById('text').innerText = cards[index+1].text;
  document.getElementById('popup').style.display='flex';
+ spawnHearts();
 }
 
 function attachCardEvents(){
@@ -75,10 +97,10 @@ function unlockAllCards(){
  if(answer && answer.toLowerCase() === 'biryani'){
    dayCards.forEach(c=>c.classList.remove('locked'));
    alert('All cards unlocked 🎉');
-   attachCardEvents();
  } else {
    alert('Oops! Wrong answer 😄');
  }
+ attachCardEvents();
 }
 
 document.getElementById('unlockBtn').addEventListener('click', unlockAllCards);
@@ -87,6 +109,17 @@ document.getElementById('unlockBtn').addEventListener('click', unlockAllCards);
 const today=new Date().getDate();
 dayCards.forEach((card,index)=>{ if(today>=parseInt(card.dataset.day)) card.classList.remove('locked'); });
 attachCardEvents();
+
+function spawnHearts(){
+ for(let i=0;i<30;i++){
+   const heart = document.createElement('div');
+   heart.className='heart';
+   heart.style.left=Math.random()*window.innerWidth+'px';
+   heart.style.animation=`floatUp ${2+Math.random()*3}s linear forwards`;
+   document.body.appendChild(heart);
+   setTimeout(()=>{ heart.remove(); },5000);
+ }
+}
 </script>
 </body>
 </html>
